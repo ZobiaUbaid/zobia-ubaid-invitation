@@ -1,0 +1,1778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1D1029">
+
+<title>Zobia & Ubaid | Engagement Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   01. DESIGN SYSTEM
+===================================== */
+
+:root {
+
+    --black: #160D20;
+    --deep: #21132D;
+    --purple: #392148;
+    --royal: #563568;
+    --lavender: #BCA1CF;
+    --silver: #D9C8E4;
+    --white: #FAF6FC;
+
+    --heading: "Cormorant Garamond", serif;
+    --body: "DM Sans", sans-serif;
+    --script: "Great Vibes", cursive;
+    --arabic: "Amiri", serif;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: var(--body);
+    overflow-x: hidden;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--lavender);
+    color: var(--deep);
+}
+
+
+/* =====================================
+   02. OPENING EXPERIENCE
+===================================== */
+
+.opening-screen {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #493057 0%,
+            #21132D 65%,
+            #160D20 100%
+        );
+
+    overflow: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+
+}
+
+.opening-screen.finished {
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+}
+
+.opening-caption {
+
+    position: absolute;
+    top: 8%;
+
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    color: #D9C8E4;
+
+}
+
+.opening-bottom {
+
+    position: absolute;
+    bottom: 7%;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    color: #BCA1CF;
+
+}
+
+
+/* =====================================
+   03. 3D INVITATION CARD
+===================================== */
+
+.card-scene {
+
+    width: min(390px, 83vw);
+    height: 500px;
+
+    perspective: 1800px;
+
+    position: relative;
+
+}
+
+.invitation-card {
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+}
+
+.card-inside {
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #F8F0FA,
+            #DCC9E8
+        );
+
+    color: var(--deep);
+
+    border: 1px solid #D6BCE4;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.4),
+        inset 0 0 30px rgba(255,255,255,.4);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+.card-inside::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid #A98BB9;
+
+    pointer-events: none;
+
+}
+
+.inside-monogram {
+
+    font-family: var(--heading);
+    font-size: 90px;
+
+    color: var(--purple);
+
+}
+
+.inside-monogram span {
+
+    font-family: var(--script);
+    color: #9875AC;
+
+}
+
+.inside-names {
+
+    font-family: var(--heading);
+    font-size: 38px;
+
+    font-weight: 400;
+
+    margin-top: 15px;
+
+}
+
+.inside-caption {
+
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: #725A80;
+
+    margin-top: 15px;
+
+}
+
+
+/* CARD FRONT COVER */
+
+.card-cover {
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 1.8s cubic-bezier(.7,0,.2,1);
+
+    background:
+        linear-gradient(
+            145deg,
+            #563768,
+            #24142F 70%,
+            #190F23
+        );
+
+    border: 1px solid #BCA1CF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    backface-visibility: hidden;
+
+}
+
+.card-cover::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(225,204,239,.55);
+
+    pointer-events: none;
+
+}
+
+.card-cover::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 19px;
+
+    border: 1px solid rgba(225,204,239,.2);
+
+    pointer-events: none;
+
+}
+
+
+/* CARD DECORATION */
+
+.cover-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.cover-monogram {
+    position: absolute;
+    top: 12% !important;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+
+    font-family: var(--heading);
+    font-size: 85px;
+    font-weight: 300;
+    color: #F8F0FC;
+}
+
+.cover-monogram span {
+
+    font-family: var(--script);
+    color: #C6A9D9;
+
+}
+
+.cover-line {
+
+    width: 60px;
+    height: 1px;
+
+    background: #C6A9D9;
+
+    margin: 18px auto;
+
+}
+
+.cover-subtitle {
+
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    color: #D8C6E3;
+
+}
+
+
+/* HEART WAX SEAL */
+
+.wax-seal {
+
+    position: absolute;
+    top: 50% !important;
+    left: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #D3B6E2,
+            #946BA9 45%,
+            #543264 100%
+        );
+
+    border: 2px solid #E7D7EF;
+
+    box-shadow:
+        0 0 0 4px rgba(225,205,239,.2),
+        0 0 0 6px #80608F,
+        0 8px 22px rgba(0,0,0,.35),
+        inset 0 3px 8px rgba(255,255,255,.3);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: .35s;
+
+     z-index: 100 !important;
+    pointer-events: auto !important;
+    cursor: pointer;
+
+}
+
+.wax-seal:hover {
+
+    transform: translateX(-50%) scale(1.1);
+
+}
+
+.wax-seal svg {
+
+    width: 35px;
+    height: 35px;
+
+    stroke: white;
+    fill: none;
+    stroke-width: 3;
+
+    filter: drop-shadow(0 2px 3px #42214F);
+
+}
+
+.seal-hint {
+
+    position: absolute;
+
+    bottom: 9%;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #D8C6E3;
+
+    font-size: 8px;
+    letter-spacing: 3px;
+
+}
+
+
+/* CARD OPENING */
+
+.invitation-card.open .card-cover {
+
+    transform: rotateY(-155deg);
+
+}
+
+
+/* =====================================
+   04. PETALS
+===================================== */
+
+.petals {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    pointer-events: none;
+    overflow: hidden;
+
+}
+
+.petal {
+
+    position: absolute;
+
+    top: -40px;
+
+    color: #DCC1E9;
+
+    opacity: 0;
+
+    animation: fall linear forwards;
+
+}
+
+@keyframes fall {
+
+    0% {
+        opacity: 0;
+        transform: translate(0,-30px) rotate(0);
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    50% {
+        transform: translate(65px,50vh) rotate(200deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-40px,110vh) rotate(500deg);
+    }
+
+}
+
+
+/* =====================================
+   05. MAIN WEBSITE
+===================================== */
+
+.main-site {
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.2s ease;
+
+}
+
+.main-site.visible {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+
+.section {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    padding: 100px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #493057,
+            #21132D 70%
+        );
+
+}
+
+.section-inner {
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: auto;
+
+    text-align: center;
+
+}
+
+
+/* =====================================
+   06. INVITATION SECTION
+===================================== */
+
+.invitation-section {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #50345F,
+            #21132D 75%
+        );
+
+}
+
+.arabic-text {
+
+    font-family: var(--arabic);
+
+    font-size: 29px;
+    line-height: 2;
+
+    color: #FFFFFF;
+
+    direction: rtl;
+
+    margin-bottom: 18px;
+
+}
+
+.drood {
+
+    font-family: var(--arabic);
+
+    font-size: 25px;
+    line-height: 2;
+
+    color: white;
+
+    direction: rtl;
+
+    margin-bottom: 45px;
+
+}
+
+.section-eyebrow {
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: #C9B0D8;
+
+}
+
+.couple-title {
+
+    font-family: var(--heading);
+
+    font-size: clamp(65px, 10vw, 115px);
+
+    font-weight: 300;
+
+    line-height: 1.1;
+
+    margin: 20px 0;
+
+    color: #FFFFFF;
+
+}
+
+.couple-title span {
+
+    font-family: var(--script);
+
+    color: #C5A4D9;
+
+}
+
+.ornament {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 30px auto;
+
+}
+
+.ornament span:not(.diamond) {
+
+    width: 65px;
+    height: 1px;
+
+    background: #BCA1CF;
+
+}
+
+.diamond {
+
+    color: #D9C1E5;
+    font-size: 10px;
+
+}
+
+.event-title {
+
+    font-size: 12px;
+    letter-spacing: 5px;
+
+    color: white;
+
+}
+
+.invitation-message {
+
+    max-width: 540px;
+
+    margin: 30px auto;
+
+    font-family: var(--heading);
+
+    font-size: 23px;
+    line-height: 1.7;
+
+    color: #E1D3E9;
+
+}
+
+
+/* =====================================
+   07. EVENT DETAILS
+===================================== */
+
+.event-information {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    max-width: 800px;
+
+    margin: 55px auto;
+
+    border-top: 1px solid rgba(220,202,231,.4);
+    border-bottom: 1px solid rgba(220,202,231,.4);
+
+    padding: 30px 0;
+
+}
+
+.info-box {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.info-box + .info-box {
+
+    border-left: 1px solid rgba(220,202,231,.35);
+
+}
+
+.info-label {
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: #C9B0D8;
+
+}
+
+.info-value {
+
+    font-family: var(--heading);
+
+    font-size: 35px;
+
+    color: white;
+
+}
+
+.info-small {
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #D9C8E4;
+
+}
+
+
+/* =====================================
+   08. COUNTDOWN
+===================================== */
+
+.countdown-title {
+
+    font-family: var(--heading);
+
+    font-size: 34px;
+    font-weight: 400;
+
+    color: white;
+
+    margin-bottom: 25px;
+
+}
+
+.countdown {
+
+    display: flex;
+    justify-content: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+
+}
+
+.count-box {
+
+    min-width: 75px;
+
+}
+
+.count-number {
+
+    font-family: var(--heading);
+
+    font-size: 42px;
+
+    color: #E9D9F1;
+
+}
+
+.count-label {
+
+    display: block;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: #BCA1CF;
+
+}
+
+
+/* =====================================
+   09. LOCATION SECTION
+===================================== */
+
+.location-section {
+
+    background:
+        linear-gradient(
+            145deg,
+            #2B1939,
+            #1C1027
+        );
+
+}
+
+.location-title {
+
+    font-family: var(--heading);
+
+    font-size: clamp(65px, 9vw, 100px);
+
+    font-weight: 300;
+
+    color: white;
+
+    margin: 15px 0;
+
+}
+
+.location-title i {
+
+    color: #C4A4D8;
+
+}
+
+.venue-name {
+
+    font-family: var(--heading);
+
+    font-size: 35px;
+
+    color: #FFFFFF;
+
+    margin: 20px 0 10px;
+
+}
+
+.venue-address {
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: #D7C7E1;
+
+}
+
+.map-frame {
+
+    max-width: 850px;
+
+    width: 100%;
+    height: 380px;
+
+    margin: 40px auto 25px;
+
+    border: 1px solid #A98DB9;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+
+}
+
+.map-frame iframe {
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+
+}
+
+
+/* =====================================
+   10. BUTTONS
+===================================== */
+
+.action-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 17px 28px;
+
+    margin-top: 25px;
+
+    border: 1px solid #D3BCE1;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    text-decoration: none;
+
+    transition: .3s;
+
+}
+
+.action-button:hover {
+
+    background: #F4EAF8;
+    color: var(--deep);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+.footer {
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #170E20;
+
+    border-top: 1px solid rgba(220,202,231,.2);
+
+}
+
+.footer p {
+
+    font-family: var(--heading);
+
+    font-size: 23px;
+
+    color: #E6D6EE;
+
+}
+
+.footer small {
+
+    display: block;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: #AA8DBB;
+
+    margin-top: 12px;
+
+}
+
+
+/* =====================================
+   12. SCROLL REVEAL
+===================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+
+}
+
+.reveal.show {
+
+    opacity: 1;
+    transform: translateY(0);
+
+}
+
+
+/* =====================================
+   13. RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:650px) {
+
+    .card-scene {
+
+        width: 82vw;
+        height: 430px;
+
+    }
+
+    .cover-monogram {
+
+        font-size: 70px;
+
+    }
+
+    .wax-seal {
+
+        width: 70px;
+        height: 70px;
+
+    }
+
+    .wax-seal svg {
+
+        width: 30px;
+        height: 30px;
+
+    }
+
+    .section {
+
+        padding: 85px 22px;
+
+    }
+
+    .arabic-text {
+
+        font-size: 25px;
+
+    }
+
+    .drood {
+
+        font-size: 22px;
+
+    }
+
+    .invitation-message {
+
+        font-size: 20px;
+
+    }
+
+    .event-information {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 30px 0;
+
+    }
+
+    .info-box + .info-box {
+
+        border-left: none;
+
+        border-top: 1px solid rgba(220,202,231,.3);
+
+        padding-top: 25px;
+
+    }
+
+    .countdown {
+
+        gap: 15px;
+
+    }
+
+    .count-number {
+
+        font-size: 35px;
+
+    }
+
+    .map-frame {
+
+        height: 280px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     OPENING SCREEN
+===================================== -->
+
+<div class="opening-screen" id="openingScreen">
+
+    <div class="opening-caption">
+        A SPECIAL INVITATION
+    </div>
+
+
+    <div class="card-scene">
+
+        <div class="invitation-card" id="invitationCard">
+
+
+            <!-- INSIDE CARD -->
+
+            <div class="card-inside">
+
+                <div class="inside-monogram">
+                    Z<span>&</span>U
+                </div>
+
+                <div class="inside-names">
+                    Zobia & Ubaid
+                </div>
+
+                <div class="inside-caption">
+                    ENGAGEMENT CEREMONY
+                </div>
+
+            </div>
+
+
+            <!-- FRONT COVER -->
+
+            <div class="card-cover">
+
+                <div class="cover-content">
+
+                    <div class="cover-monogram">
+                        Z<span>&</span>U
+                    </div>
+
+                </div>
+
+
+                <!-- HEART SEAL -->
+
+                <button
+                    class="wax-seal"
+                    id="waxSeal"
+                    aria-label="Open invitation">
+
+                    <svg viewBox="0 0 100 100">
+
+                        <path
+                            d="M50 83
+                               C42 74 13 53 13 32
+                               C13 7 43 4 50 28
+                               C57 4 87 7 87 32
+                               C87 53 58 74 50 83Z"
+                            stroke-linejoin="round"/>
+
+                    </svg>
+
+                </button>
+
+
+                <div class="seal-hint">
+                    TAP THE SEAL TO OPEN
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="opening-bottom">
+        25 DECEMBER 2026
+    </div>
+
+</div>
+
+
+<!-- FALLING PETALS -->
+
+<div class="petals" id="petals"></div>
+
+
+<!-- =====================================
+     MAIN WEBSITE
+===================================== -->
+
+<main class="main-site" id="mainSite">
+
+
+    <!-- =================================
+         INVITATION SECTION
+    ================================== -->
+
+    <section class="section invitation-section">
+
+        <div class="section-inner">
+
+
+            <p class="arabic-text reveal" lang="ar" dir="rtl">
+
+                بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+
+            </p>
+
+
+            <p class="drood reveal" lang="ar" dir="rtl">
+
+                السَّلَامُ عَلَيْكَ يَا رَسُولَ اللّٰهِ ﷺ
+
+            </p>
+
+
+            <p class="section-eyebrow reveal">
+
+                TOGETHER WITH THEIR FAMILIES
+
+            </p>
+
+
+            <h1 class="couple-title reveal">
+
+                Zobia <span>&</span> Ubaid
+
+            </h1>
+
+
+            <div class="ornament reveal">
+
+                <span></span>
+                <span class="diamond">◆</span>
+                <span></span>
+
+            </div>
+
+
+            <p class="event-title reveal">
+
+                ENGAGEMENT CEREMONY
+
+            </p>
+
+
+            <p class="invitation-message reveal">
+
+                With the blessings of Almighty Allah
+                and the love of our families,
+                we warmly invite you to join us
+                in celebrating this beautiful occasion.
+
+            </p>
+
+
+            <!-- EVENT INFORMATION -->
+
+            <div class="event-information reveal">
+
+
+                <div class="info-box">
+
+                    <span class="info-label">DATE</span>
+
+                    <strong class="info-value">
+                        25
+                    </strong>
+
+                    <span class="info-small">
+                        DECEMBER 2026
+                    </span>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span class="info-label">TIME</span>
+
+                    <strong class="info-value">
+                        10:00
+                    </strong>
+
+                    <span class="info-small">
+                        IN THE EVENING
+                    </span>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span class="info-label">OCCASION</span>
+
+                    <strong class="info-value">
+                        Engagement
+                    </strong>
+
+                    <span class="info-small">
+                        CELEBRATION
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- COUNTDOWN -->
+
+            <div class="reveal">
+
+                <h3 class="countdown-title">
+                    Counting Down To Our Special Day
+                </h3>
+
+
+                <div class="countdown">
+
+                    <div class="count-box">
+
+                        <strong class="count-number" id="days">
+                            00
+                        </strong>
+
+                        <span class="count-label">DAYS</span>
+
+                    </div>
+
+
+                    <div class="count-box">
+
+                        <strong class="count-number" id="hours">
+                            00
+                        </strong>
+
+                        <span class="count-label">HOURS</span>
+
+                    </div>
+
+
+                    <div class="count-box">
+
+                        <strong class="count-number" id="minutes">
+                            00
+                        </strong>
+
+                        <span class="count-label">MINUTES</span>
+
+                    </div>
+
+
+                    <div class="count-box">
+
+                        <strong class="count-number" id="seconds">
+                            00
+                        </strong>
+
+                        <span class="count-label">SECONDS</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="#location" class="action-button reveal">
+
+                EXPLORE EVENT LOCATION ↘
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         LOCATION SECTION
+    ================================== -->
+
+    <section class="section location-section" id="location">
+
+        <div class="section-inner">
+
+
+            <p class="section-eyebrow reveal">
+
+                WE LOOK FORWARD TO WELCOMING YOU
+
+            </p>
+
+
+            <h2 class="location-title reveal">
+
+                The <i>Location</i>
+
+            </h2>
+
+
+            <div class="ornament reveal">
+
+                <span></span>
+                <span class="diamond">◆</span>
+                <span></span>
+
+            </div>
+
+
+            <div class="reveal">
+
+                <p class="section-eyebrow">
+                    EVENT VENUE
+                </p>
+
+
+                <h3 class="venue-name" id="venueName">
+
+                    YOUR VENUE NAME
+
+                </h3>
+
+
+                <p class="venue-address" id="venueAddress">
+
+                    Your complete venue address, Karachi.
+
+                </p>
+
+            </div>
+
+
+            <!-- GOOGLE MAP -->
+
+            <div class="map-frame reveal">
+
+                <iframe
+                    id="googleMap"
+                    src="https://maps.google.com/maps?q=Karachi,Pakistan&output=embed"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+
+                </iframe>
+
+            </div>
+
+
+            <!-- DIRECTIONS -->
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Karachi+Pakistan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="action-button reveal"
+                id="directionsButton">
+
+                GET DIRECTIONS ↗
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="footer">
+
+        <p>
+            Zobia <i>&</i> Ubaid
+        </p>
+
+        <small>
+            25 DECEMBER 2026 · ENGAGEMENT CEREMONY
+        </small>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+
+/* =====================================
+   01. OPEN 3D INVITATION
+===================================== */
+
+const openingScreen =
+    document.getElementById("openingScreen");
+
+const invitationCard =
+    document.getElementById("invitationCard");
+
+const waxSeal =
+    document.getElementById("waxSeal");
+
+const mainSite =
+    document.getElementById("mainSite");
+
+
+let invitationOpened = false;
+
+
+waxSeal.addEventListener("click", function() {
+
+    if (invitationOpened) return;
+
+    invitationOpened = true;
+
+    invitationCard.classList.add("open");
+
+    createPetals();
+
+    // Reveal website after card unfolds
+
+    setTimeout(() => {
+
+        openingScreen.classList.add("finished");
+
+        mainSite.classList.add("visible");
+
+        document.body.style.overflow = "auto";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 1800);
+
+});
+
+
+// Prevent scrolling behind opening screen
+
+document.body.style.overflow = "hidden";
+
+
+/* =====================================
+   02. FLOWER PETAL GENERATOR
+===================================== */
+
+function createPetals() {
+
+    const container =
+        document.getElementById("petals");
+
+    const flowerSymbols = [
+        "✿",
+        "❀",
+        "✾",
+        "❋"
+    ];
+
+    for (let i = 0; i < 45; i++) {
+
+        const petal = document.createElement("span");
+
+        petal.className = "petal";
+
+        petal.textContent =
+            flowerSymbols[
+                Math.floor(Math.random() * flowerSymbols.length)
+            ];
+
+        petal.style.left =
+            Math.random() * 100 + "vw";
+
+        petal.style.fontSize =
+            (12 + Math.random() * 16) + "px";
+
+        petal.style.animationDuration =
+            (5 + Math.random() * 7) + "s";
+
+        petal.style.animationDelay =
+            (Math.random() * 3) + "s";
+
+        container.appendChild(petal);
+
+        setTimeout(() => {
+
+            petal.remove();
+
+        }, 13000);
+
+    }
+
+}
+
+
+/* =====================================
+   03. SCROLL REVEAL ANIMATION
+===================================== */
+
+const revealObserver = new IntersectionObserver(
+
+    (entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.15
+    }
+
+);
+
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+
+/* =====================================
+   04. COUNTDOWN TIMER
+===================================== */
+
+const eventDate = new Date(
+    "December 25, 2026 22:00:00 GMT+0500"
+).getTime();
+
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+
+    const distance = eventDate - now;
+
+
+    if (distance <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        return;
+
+    }
+
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+}
+
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* =====================================
+   05. VENUE CONFIGURATION
+===================================== */
+
+const eventDetails = {
+
+    venueName: "Roshelle Banquet Hall",
+
+    venueAddress:
+        "Roshelle Banquet Hall, Sir Shah Muhammad Suleman Rd, Nazimabad No. 4, Karachi",
+
+    mapQuery:
+        "Roshelle Banquet Hall, Karachi"
+
+};
+
+
+// Update venue content
+
+document.getElementById("venueName").textContent =
+    eventDetails.venueName;
+
+document.getElementById("venueAddress").textContent =
+    eventDetails.venueAddress;
+
+
+// Google Maps integration
+
+const encodedLocation = encodeURIComponent(
+    eventDetails.mapQuery
+);
+
+
+document.getElementById("googleMap").src =
+    `https://maps.google.com/maps?q=${encodedLocation}&output=embed`;
+
+
+document.getElementById("directionsButton").href =
+    `https://www.google.com/maps/dir/?api=1&destination=${encodedLocation}`;
+
+
+</script>
+
+</body>
+
+</html>
